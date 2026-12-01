@@ -107,6 +107,7 @@ Ikony są buforowane w `/config/<Nazwa_Grupy>/Icons`, co zapewnia natychmiastowe
 ---
 
 ## ✨ Ostatnie zmiany
+* **Aktualizacje, Pełna kopia i Ustawienia globalne (`frmSettings`)**: Aktualizator jednym kliknięciem z GitHub Releases, pełna kopia zapasowa i przywracanie `.tgbackup`/`.zip` (grupy, własne ikony, język i ustawienia) oraz okno ustawień globalnych (motyw jasny/ciemny, akcja kliknięcia karty, sprawdzanie aktualizacji, domyślne ustawienia grup, odbudowa pamięci ikon i czyszczenie `JITComp`).
 * **Lokalizacja (26 języków)**: Pełne tłumaczenie interfejsu z wyborem języka w oknie głównym oraz zsynchronizowane pliki README w 26 językach.
 * **Panel uruchamiania (`frmMain`)**: Podpowiedzi, wykrywanie uruchomionych aplikacji, aktywacja istniejącego okna, menu kontekstowe, rozmiary ikon, etykiety, zaokrąglenia Windows 11 i obsługa klawiatury.
 * **Edytor grupy (`frmGroup`)**: Zmiana kolejności metodą przeciągnij i upuść z automatycznym przewijaniem, wybór ikon z `.exe`/`.dll`/obrazów oraz obsługa Unicode.

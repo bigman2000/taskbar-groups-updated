@@ -6,6 +6,9 @@
 - [x] Fixed header and bottom action bar with independent scrollable group list and window resizing support.
 - [x] Live search by group or program name and list sorting (`Default`, `A -> Z`, `Z -> A`).
 - [x] In-app UI language selector directly in the main window (`cmbLanguage`).
+- [x] One-click in-app updater checking GitHub releases and downloading/installing updates automatically (`AppUpdater`).
+- [x] Full backup & restore of all groups, custom icons, language, and global settings in a single `.tgbackup`/`.zip` archive (`BackupManager`).
+- [x] Global application settings dialog (`frmSettings`) with Light/Dark configurator theme, configurable card click action, startup update toggle, new-group defaults, icon cache rebuild, and `JITComp` cleanup.
 - [x] Group **Preview**, **Clone**, **Export**/**Import** via `.tgroup`/`.zip`, and quick **Delete** with confirmation.
 - [x] Responsive multi-row wrapping for all group mini-icons on window resize and direct 2D drag-and-drop reordering on cards.
 - [x] Non-blocking asynchronous GitHub release version check.
@@ -35,9 +38,6 @@
 
 ## Planned / Backlog
 
-- [ ] **One-click in-app updater** — download and install the latest GitHub release directly from `frmClient`.
-- [ ] **Full backup & restore** — export and restore all groups, icons, and `config/lang.txt` in a single archive.
-- [ ] **Global application settings dialog** — configure default click behavior, UI theme preferences, icon cache cleanup, and `JITComp` profile management.
 - [ ] **Visual dividers & sections inside `frmMain`** — group shortcuts visually with section headers or separators inside a popup drawer.
 - [ ] **Optional global hotkeys** — assign system-wide keyboard shortcuts to open specific groups on demand.
 - [ ] **Broken shortcut diagnostics & Windows 11 pinning helper** — detect missing `FilePath` targets, batch-update base folders after app moves, and streamline pinning shortcuts in Windows 11.

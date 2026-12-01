@@ -51,6 +51,36 @@ namespace client.User_controls
             cmdRemove.Text = Localization.T("btn_delete");
 
             BuildMiniIcons();
+            ApplyTheme(AppSettings.Current.IsLightTheme);
+        }
+
+        public void ApplyTheme(bool isLight)
+        {
+            Color cardBg = isLight ? Color.FromArgb(245, 245, 247) : Color.FromArgb(18, 18, 18);
+            Color dividerBg = isLight ? Color.FromArgb(215, 218, 224) : Color.FromArgb(36, 36, 36);
+            Color titleFg = isLight ? Color.FromArgb(28, 28, 28) : Color.White;
+            Color countFg = isLight ? Color.FromArgb(110, 110, 118) : Color.FromArgb(145, 145, 145);
+            Color editBg = isLight ? Color.FromArgb(218, 222, 230) : Color.FromArgb(60, 60, 60);
+            Color editBorder = isLight ? Color.FromArgb(180, 186, 196) : Color.FromArgb(90, 90, 90);
+            Color secBg = isLight ? Color.FromArgb(230, 233, 238) : Color.FromArgb(42, 42, 42);
+            Color secBorder = isLight ? Color.FromArgb(190, 194, 202) : Color.FromArgb(72, 72, 72);
+
+            this.BackColor = cardBg;
+            pnlDivider.BackColor = dividerBg;
+            lblTitle.ForeColor = titleFg;
+            lblCount.ForeColor = countFg;
+
+            cmdEditGroup.BackColor = editBg;
+            cmdEditGroup.BorderColor = editBorder;
+            cmdEditGroup.ForeColor = titleFg;
+
+            cmdClone.BackColor = secBg;
+            cmdClone.BorderColor = secBorder;
+            cmdClone.ForeColor = titleFg;
+
+            cmdExport.BackColor = secBg;
+            cmdExport.BorderColor = secBorder;
+            cmdExport.ForeColor = titleFg;
         }
 
         private void BuildMiniIcons()
@@ -305,8 +335,19 @@ namespace client.User_controls
                 return;
             }
 
-            string filePath = Path.GetFullPath(new Uri($"{MainPath.path}\\Shortcuts").LocalPath + "\\" + Regex.Replace(Category.Name, @"(_)+", " ") + ".lnk");
-            System.Diagnostics.Process.Start("explorer.exe", string.Format("/select,\"{0}\"", @filePath));
+            switch (AppSettings.Current.CardClickAction)
+            {
+                case 1:
+                    cmdPreview_Click(sender, e);
+                    return;
+                case 2:
+                    cmdEditGroup_Click(sender, e);
+                    return;
+                default:
+                    string filePath = Path.GetFullPath(new Uri($"{MainPath.path}\\Shortcuts").LocalPath + "\\" + Regex.Replace(Category.Name, @"(_)+", " ") + ".lnk");
+                    System.Diagnostics.Process.Start("explorer.exe", string.Format("/select,\"{0}\"", @filePath));
+                    return;
+            }
         }
 
         private void cmdPreview_Click(object sender, EventArgs e)

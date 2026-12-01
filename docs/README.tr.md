@@ -107,6 +107,7 @@ Simgeler `/config/<Grup_Adı>/Icons` içinde önbelleğe alınır. Grubu kaydetm
 ---
 
 ## ✨ Son Güncellemeler
+* **Güncellemeler, Tam Yedekleme ve Genel Ayarlar (`frmSettings`)**: GitHub Releases üzerinden tek tıkla güncelleme, `.tgbackup`/`.zip` ile tam yedekleme ve geri yükleme (tüm gruplar, özel simgeler, dil ve ayarlar) ve genel ayarlar penceresi (açık/koyu tema, kart tıklama eylemi, başlangıçta güncelleme denetimi, varsayılan grup ayarları, simge önbelleği yenileme ve `JITComp` temizleme).
 * **Yerelleştirme (26 Dil)**: Ana pencerede dil seçici ile tam arayüz çevirisi ve 26 dilde senkronize README dosyaları.
 * **Başlatma Paneli (`frmMain`)**: İpuçları, çalışan uygulama algılama, açık pencereyi etkinleştirme, sağ tık menüsü, simge boyutları, etiketler, Windows 11 yuvarlatılmış köşeler ve klavye gezinmesi.
 * **Grup Düzenleyici (`frmGroup`)**: Otomatik kaydırmalı sürükle-bırak sıralama, `.exe`/`.dll`/resimlerden simge seçici ve Unicode desteği.

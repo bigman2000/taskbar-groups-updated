@@ -21,14 +21,17 @@ namespace client.Forms
         private bool suppressLangChange = false;
         private bool suppressSortChange = false;
         private string latestVersionStatusKey = "checking";
+        private ReleaseCheckResult latestRelease;
 
         public frmClient()
         {
             System.Runtime.ProfileOptimization.StartProfile("frmClient.Profile");
             InitializeComponent();
             this.MaximumSize = new Size(Screen.PrimaryScreen.WorkingArea.Width, Screen.PrimaryScreen.WorkingArea.Height);
+            AppSettings.Load();
             InitLanguageSelector();
             ApplyLocalization();
+            ApplyTheme();
             cmbSort.SelectedIndex = 0;
 
             currentVersion.Text = "v" + System.Reflection.Assembly.GetEntryAssembly().GetName().Version.ToString();
@@ -67,11 +70,18 @@ namespace client.Forms
             githubLabel.Text = Localization.T("latest_version");
             if (latestVersionStatusKey != null)
                 githubVersion.Text = Localization.T(latestVersionStatusKey);
+            else if (latestRelease != null && !string.IsNullOrEmpty(latestRelease.Tag))
+                githubVersion.Text = latestRelease.Tag;
 
             lblSearchHint.Text = Localization.T("search_hint");
             cmdClearSearch.Text = Localization.T("btn_clear");
             cmdAddGroupBtn.Text = Localization.T("btn_add_group");
             cmdImportGroup.Text = Localization.T("btn_import_group");
+            cmdBackupAll.Text = Localization.T("btn_backup");
+            cmdRestoreAll.Text = Localization.T("btn_restore");
+            cmdSettings.Text = Localization.T("btn_settings");
+            if (latestRelease != null && latestRelease.IsUpdateAvailable)
+                cmdUpdateApp.Text = Localization.F("btn_update_now", latestRelease.Tag);
 
             int currentSort = cmbSort.SelectedIndex >= 0 ? cmbSort.SelectedIndex : 0;
             suppressSortChange = true;
@@ -104,9 +114,89 @@ namespace client.Forms
 
         private async void frmClient_Load(object sender, EventArgs e)
         {
-            var (statusKey, tag) = await getVersionData();
-            latestVersionStatusKey = statusKey;
-            githubVersion.Text = statusKey != null ? Localization.T(statusKey) : tag;
+            if (AppSettings.Current.CheckUpdatesOnStartup)
+            {
+                await RefreshReleaseInfoAsync();
+            }
+            else
+            {
+                latestVersionStatusKey = null;
+                githubVersion.Text = "—";
+                cmdUpdateApp.Visible = false;
+            }
+        }
+
+        private async Task RefreshReleaseInfoAsync()
+        {
+            latestVersionStatusKey = "checking";
+            githubVersion.Text = Localization.T("checking");
+            latestRelease = await AppUpdater.CheckLatestReleaseAsync(client);
+            latestVersionStatusKey = latestRelease.StatusKey;
+            githubVersion.Text = latestRelease.StatusKey != null
+                ? Localization.T(latestRelease.StatusKey)
+                : latestRelease.Tag;
+
+            if (latestRelease.IsUpdateAvailable)
+            {
+                cmdUpdateApp.Text = Localization.F("btn_update_now", latestRelease.Tag);
+                cmdUpdateApp.Visible = true;
+            }
+            else
+            {
+                cmdUpdateApp.Visible = false;
+            }
+        }
+
+        public async Task CheckForUpdatesManualAsync(IWin32Window owner)
+        {
+            await RefreshReleaseInfoAsync();
+            if (latestRelease != null && latestRelease.IsUpdateAvailable)
+            {
+                await PromptAndInstallUpdateAsync(owner);
+            }
+            else if (latestRelease != null && !string.IsNullOrEmpty(latestRelease.Tag))
+            {
+                MessageBox.Show(owner, Localization.F("update_up_to_date", latestRelease.Tag), Localization.T("update_title"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                string msgKey = latestRelease?.StatusKey ?? "not_found";
+                MessageBox.Show(owner, Localization.T(msgKey), Localization.T("update_title"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private async void cmdUpdateApp_Click(object sender, EventArgs e)
+        {
+            await PromptAndInstallUpdateAsync(this);
+        }
+
+        private async Task PromptAndInstallUpdateAsync(IWin32Window owner)
+        {
+            if (latestRelease == null || !latestRelease.IsUpdateAvailable)
+                return;
+
+            DialogResult confirm = MessageBox.Show(
+                owner,
+                Localization.F("confirm_update", latestRelease.Tag),
+                Localization.T("update_title"),
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            cmdUpdateApp.Enabled = false;
+            cmdUpdateApp.Text = Localization.T("msg_updating");
+            try
+            {
+                await AppUpdater.DownloadAndInstallAsync(client, latestRelease.DownloadUrl);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(owner, Localization.F("update_failed", ex.Message), Localization.T("update_title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                cmdUpdateApp.Enabled = true;
+                cmdUpdateApp.Text = Localization.F("btn_update_now", latestRelease.Tag);
+            }
         }
 
         public void Reload()
@@ -141,7 +231,7 @@ namespace client.Forms
             ApplyFilterAndSort();
         }
 
-        private void ApplyFilterAndSort()
+        public void ApplyFilterAndSort()
         {
             pnlExistingGroups.SuspendLayout();
             pnlExistingGroups.Controls.Clear();
@@ -343,34 +433,159 @@ namespace client.Forms
 
         public void EnterControl(object sender, EventArgs e, Control control)
         {
-            control.BackColor = Color.FromArgb(30, 30, 30);
+            control.BackColor = AppSettings.Current.IsLightTheme
+                ? Color.FromArgb(228, 231, 236)
+                : Color.FromArgb(30, 30, 30);
         }
 
         public void LeaveControl(object sender, EventArgs e, Control control)
         {
-            control.BackColor = Color.FromArgb(18, 18, 18);
+            control.BackColor = AppSettings.Current.IsLightTheme
+                ? Color.FromArgb(245, 245, 247)
+                : Color.FromArgb(18, 18, 18);
         }
 
-        private static async Task<(string statusKey, string tag)> getVersionData()
+        private void cmdSettings_Click(object sender, EventArgs e)
         {
-            try
+            using (frmSettings settingsForm = new frmSettings(this))
             {
-                client.DefaultRequestHeaders.Clear();
-                client.DefaultRequestHeaders.Add("User-Agent", "taskbar-groups-updated");
-                var res = await client.GetAsync("https://api.github.com/repos/bigman2000/taskbar-groups-updated/releases");
-                res.EnsureSuccessStatusCode();
-                string responseBody = await res.Content.ReadAsStringAsync();
-
-                JsonArray responseJSON = JsonArray.Parse(responseBody);
-                if (responseJSON.Count == 0)
-                    return ("no_releases", null);
-
-                JsonObject jsonObjectData = responseJSON[0].GetObject();
-                return (null, jsonObjectData["tag_name"].GetString());
+                settingsForm.ShowDialog(this);
             }
-            catch
+        }
+
+        private void cmdBackupAll_Click(object sender, EventArgs e)
+        {
+            ExportFullBackup(this);
+        }
+
+        private void cmdRestoreAll_Click(object sender, EventArgs e)
+        {
+            RestoreFullBackup(this);
+        }
+
+        public void ExportFullBackup(IWin32Window owner)
+        {
+            using (SaveFileDialog saveDialog = new SaveFileDialog
             {
-                return ("not_found", null);
+                Title = Localization.T("backup_export_title"),
+                Filter = "Taskbar Groups Backup (*.tgbackup)|*.tgbackup|Zip Archive (*.zip)|*.zip",
+                FileName = $"TaskbarGroups-Backup-{DateTime.Now:yyyy-MM-dd}.tgbackup"
+            })
+            {
+                if (saveDialog.ShowDialog(owner) != DialogResult.OK)
+                    return;
+
+                try
+                {
+                    BackupManager.ExportFullBackup(saveDialog.FileName);
+                    MessageBox.Show(owner, Localization.T("backup_export_success"), Localization.T("backup_export_title"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(owner, Localization.F("backup_export_failed", ex.Message), Localization.T("backup_export_title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        public bool RestoreFullBackup(IWin32Window owner)
+        {
+            using (OpenFileDialog openDialog = new OpenFileDialog
+            {
+                Title = Localization.T("backup_restore_title"),
+                CheckFileExists = true,
+                Filter = "Taskbar Groups Backup (*.tgbackup;*.zip)|*.tgbackup;*.zip"
+            })
+            {
+                if (openDialog.ShowDialog(owner) != DialogResult.OK)
+                    return false;
+
+                DialogResult confirm = MessageBox.Show(
+                    owner,
+                    Localization.T("backup_confirm_restore"),
+                    Localization.T("backup_restore_title"),
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (confirm != DialogResult.Yes)
+                    return false;
+
+                try
+                {
+                    int restoredCount = BackupManager.RestoreFullBackup(openDialog.FileName);
+                    InitLanguageSelector();
+                    ApplyLocalization();
+                    ApplyTheme();
+                    Reload();
+                    MessageBox.Show(owner, Localization.F("backup_restore_success", restoredCount), Localization.T("backup_restore_title"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return true;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(owner, Localization.F("backup_restore_failed", ex.Message), Localization.T("backup_restore_title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+            }
+        }
+
+        public void ApplyTheme()
+        {
+            bool isLight = AppSettings.Current.IsLightTheme;
+
+            Color leftBg = isLight ? Color.FromArgb(236, 238, 242) : Color.FromArgb(24, 24, 24);
+            Color rightBg = isLight ? Color.FromArgb(248, 248, 250) : Color.FromArgb(12, 12, 12);
+            Color bottomBg = isLight ? Color.FromArgb(240, 242, 246) : Color.FromArgb(16, 16, 16);
+            Color inputBg = isLight ? Color.White : Color.FromArgb(26, 26, 26);
+            Color comboBg = isLight ? Color.White : Color.FromArgb(34, 34, 34);
+            Color primaryFg = isLight ? Color.FromArgb(28, 28, 28) : Color.White;
+            Color secondaryFg = isLight ? Color.FromArgb(95, 95, 100) : Color.FromArgb(155, 155, 155);
+            Color silverFg = isLight ? Color.FromArgb(80, 80, 85) : Color.Silver;
+            Color linkFg = isLight ? Color.FromArgb(0, 102, 204) : Color.FromArgb(130, 185, 255);
+            Color secBtnBg = isLight ? Color.FromArgb(226, 229, 235) : Color.FromArgb(46, 46, 46);
+            Color secBtnBorder = isLight ? Color.FromArgb(185, 190, 198) : Color.FromArgb(78, 78, 78);
+
+            this.BackColor = rightBg;
+            pnlLeftColumn.BackColor = leftBg;
+            pnlRightArea.BackColor = rightBg;
+            pnlGroupsScroll.BackColor = rightBg;
+            pnlExistingGroups.BackColor = rightBg;
+            pnlHeader.BackColor = rightBg;
+            pnlBottomMain.BackColor = bottomBg;
+
+            lblAppTitle.ForeColor = primaryFg;
+            lblAppSubtitle.ForeColor = secondaryFg;
+            lblHelpTitle.ForeColor = primaryFg;
+            lblHelpWhenOpens.ForeColor = primaryFg;
+            lblHelp1.ForeColor = silverFg;
+            lblHelp2.ForeColor = silverFg;
+            lblHelp3.ForeColor = silverFg;
+            lblIssuesTitle.ForeColor = primaryFg;
+            lblIssuesPrompt.ForeColor = silverFg;
+            lblCurrentVersion.ForeColor = silverFg;
+            currentVersion.ForeColor = primaryFg;
+            githubLabel.ForeColor = silverFg;
+            githubLink.LinkColor = linkFg;
+            githubVersion.LinkColor = linkFg;
+
+            txtSearch.BackColor = inputBg;
+            txtSearch.ForeColor = primaryFg;
+            lblSearchHint.BackColor = inputBg;
+            lblSearchHint.ForeColor = secondaryFg;
+            cmbSort.BackColor = comboBg;
+            cmbSort.ForeColor = primaryFg;
+            cmbLanguage.BackColor = comboBg;
+            cmbLanguage.ForeColor = primaryFg;
+
+            foreach (ModernButton btn in new[] { cmdImportGroup, cmdBackupAll, cmdRestoreAll, cmdSettings, cmdClearSearch })
+            {
+                btn.BackColor = secBtnBg;
+                btn.BorderColor = secBtnBorder;
+                btn.ForeColor = primaryFg;
+            }
+
+            foreach (Control ctrl in pnlExistingGroups.Controls)
+            {
+                if (ctrl is ucCategoryPanel card)
+                    card.ApplyTheme(isLight);
             }
         }
 

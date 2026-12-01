@@ -107,6 +107,7 @@ Biểu tượng được lưu bộ nhớ đệm tại `/config/<Tên_Nhóm>/Icon
 ---
 
 ## ✨ Cập nhật gần đây
+* **Cập nhật, Sao lưu đầy đủ & Cài đặt chung (`frmSettings`)**: Trình cập nhật một nhấp chuột từ GitHub Releases, sao lưu và khôi phục toàn bộ qua `.tgbackup`/`.zip` (nhóm, biểu tượng tùy chỉnh, ngôn ngữ và cài đặt) cùng hộp thoại cài đặt chung (giao diện sáng/tối, hành động khi nhấp thẻ, kiểm tra cập nhật khi mở, mặc định cho nhóm mới, tạo lại bộ nhớ đệm biểu tượng và dọn `JITComp`).
 * **Bản địa hóa (26 Ngôn ngữ)**: Hỗ trợ đầy đủ giao diện 26 ngôn ngữ với bộ chọn ngôn ngữ ở cửa sổ chính và README đồng bộ.
 * **Bảng khởi chạy (`frmMain`)**: Chú thích công cụ, phát hiện ứng dụng đang chạy, kích hoạt cửa sổ đang mở, menu chuột phải, cỡ biểu tượng, nhãn tên, bo góc Windows 11 và điều hướng bàn phím.
 * **Trình chỉnh sửa nhóm (`frmGroup`)**: Kéo thả sắp xếp lại với tự động cuộn, chỉnh sửa đường dẫn tệp thực thi, chọn biểu tượng từ `.exe`/`.dll`/ảnh và hỗ trợ Unicode.

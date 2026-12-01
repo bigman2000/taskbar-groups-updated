@@ -107,6 +107,7 @@ Ikon disimpan secara lokal di `/config/<Nama_Grup>/Icons` agar menu terbuka seke
 ---
 
 ## ✨ Pembaruan Terbaru
+* **Pembaruan, Cadangan Penuh & Pengaturan Global (`frmSettings`)**: Pembaruan sekali klik dari GitHub Releases, pencadangan dan pemulihan penuh `.tgbackup`/`.zip` (semua grup, ikon kustom, bahasa, dan pengaturan) serta dialog pengaturan global (tema terang/gelap, aksi klik kartu grup, cek pembaruan saat mulai, default grup baru, bangun ulang cache ikon, dan bersihkan `JITComp`).
 * **Lokalisasi (26 Bahasa)**: Terjemahan antarmuka lengkap dengan pemilih bahasa di jendela utama serta README yang disinkronkan dalam 26 bahasa.
 * **Panel Peluncuran (`frmMain`)**: Tooltip, deteksi aplikasi aktif, opsi aktifkan jendela berjalan, menu konteks klik kanan, ukuran ikon, label, sudut membulat Windows 11, dan navigasi keyboard.
 * **Editor Grup (`frmGroup`)**: Pengurutan seret-dan-lepas dengan gulir otomatis, pengeditan jalur file program, pemilih ikon `.exe`/`.dll`/gambar, dan dukungan Unicode.

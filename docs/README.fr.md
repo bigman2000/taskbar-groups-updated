@@ -107,6 +107,7 @@ Le cache local dans `/config/<Nom_du_groupe>/Icons` permet une ouverture instant
 ---
 
 ## ✨ Mises à jour récentes
+* **Mises à jour, Sauvegarde complète & Paramètres globaux (`frmSettings`)**: Mise à jour en un clic depuis GitHub Releases, sauvegarde et restauration complètes en `.tgbackup`/`.zip` (groupes, icônes personnalisées, langue et paramètres) et dialogue de paramètres globaux (thème clair/sombre, action au clic sur carte, vérification au démarrage, valeurs par défaut, reconstruction du cache d'icônes et nettoyage `JITComp`).
 * **Localisation (26 langues)** : Traduction complète de l'interface avec sélecteur de langue et READMEs synchronisés dans 26 langues.
 * **Panneau de lancement (`frmMain`)** : Infobulles, détection des apps actives, activation de fenêtre existante, menu contextuel, tailles d'icônes, libellés, coins arrondis Windows 11 et navigation clavier.
 * **Éditeur de groupe (`frmGroup`)** : Réorganisation par glisser-déposer avec défilement automatique, sélecteur d'icônes `.exe`/`.dll`/images et support Unicode.

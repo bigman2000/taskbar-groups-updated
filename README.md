@@ -107,6 +107,7 @@ Icon caching stores extracted icons locally inside `/config/<Group_Name>/Icons` 
 ---
 
 ## ✨ Recent Updates
+* **Updates, Full Backup & Global Settings (`frmSettings`)**: Added one-click GitHub release updater, full `.tgbackup`/`.zip` backup and restore (all groups, custom icons, language, and settings), and a global settings dialog (Light/Dark configurator theme, card click action, startup update check, new-group defaults, icon cache rebuild, and `JITComp` cleanup).
 * **Localization (26 Languages)**: Added full UI localization and a language selector in the main window, plus synchronized READMEs in all 26 languages.
 * **Launch Panel (`frmMain`)**: Added tooltips, running-app detection, *Activate running window* option, right-click context menu, configurable icon sizes (*Compact*, *Medium*, *Large*), shortcut labels, Windows 11 rounded corners, and keyboard navigation.
 * **Group Editor (`frmGroup`)**: Added drag-and-drop shortcut reordering with auto-scroll, executable path editing (with automatic working directory update), custom icon picker for `.exe`/`.dll`/images, and Unicode/Cyrillic group name support.

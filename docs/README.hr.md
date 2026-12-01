@@ -107,6 +107,7 @@ Ikone se spremaju u `/config/<Naziv_grupe>/Icons` za trenutačno otvaranje izbor
 ---
 
 ## ✨ Nedavna ažuriranja
+* **Ažuriranja, Potpuna sigurnosna kopija i Globalne postavke (`frmSettings`)**: Ažuriranje jednim klikom s GitHub Releases, potpuna sigurnosna kopija i vraćanje putem `.tgbackup`/`.zip` (sve grupe, prilagođene ikone, jezik i postavke) te prozor globalnih postavki (svijetla/tamna tema, radnja klika na karticu, provjera ažuriranja pri pokretanju, zadane vrijednosti, obnova predmemorije ikona i čišćenje `JITComp`).
 * **Lokalizacija (26 jezika)**: Potpuni prijevod sučelja s odabirom jezika u glavnom prozoru i sinkronizirane README datoteke na 26 jezika.
 * **Ploča za pokretanje (`frmMain`)**: Opisi elemenata, prepoznavanje aktivnih aplikacija, aktivacija postojećeg prozora, kontekstni izbornik, veličine ikona, oznake, zaobljeni kutovi za Windows 11 i tipkovnička navigacija.
 * **Uređivač grupe (`frmGroup`)**: Povuci-i-ispusti promjena redoslijeda s automatskim pomicanjem, uređivanje putanje izvršne datoteke, odabir ikona iz `.exe`/`.dll`/slika i Unicode podrška.

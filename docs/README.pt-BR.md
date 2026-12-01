@@ -107,6 +107,7 @@ Os ícones ficam em cache em `/config/<Nome_Grupo>/Icons` para abertura instant�
 ---
 
 ## ✨ Atualizações recentes
+* **Atualizações, Backup completo e Configurações globais (`frmSettings`)**: Atualizador em um clique via GitHub Releases, backup e restauração completos em `.tgbackup`/`.zip` (grupos, ícones personalizados, idioma e configurações) e diálogo de configurações globais (tema claro/escuro, ação de clique no cartão, verificação ao iniciar, padrões para novos grupos, reconstrução de cache e limpeza `JITComp`).
 * **Localização (26 idiomas)**: Tradução completa da interface com seletor de idioma e READMEs sincronizados nos 26 idiomas.
 * **Painel de inicialização (`frmMain`)**: Tooltips, detecção de apps em execução, ativação de janela aberta, menu de contexto, tamanhos de ícone, rótulos, cantos arredondados do Windows 11 e navegação por teclado.
 * **Editor de grupo (`frmGroup`)**: Reordenação por arrastar e soltar com rolagem automática, seletor de ícones de `.exe`/`.dll`/imagens e suporte a Unicode.

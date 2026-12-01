@@ -107,6 +107,7 @@ Los iconos se guardan en `/config/<Nombre_Grupo>/Icons` para abrir el menú al i
 ---
 
 ## ✨ Actualizaciones recientes
+* **Actualizaciones, Copia completa y Ajustes globales (`frmSettings`)**: Actualizador en un clic desde GitHub Releases, copia de seguridad y restauración completa en `.tgbackup`/`.zip` (grupos, iconos personalizados, idioma y ajustes) y ventana de ajustes globales (tema claro/oscuro, acción al hacer clic en tarjeta, comprobación al iniciar, valores por defecto, reconstrucción de caché y limpieza de `JITComp`).
 * **Localización (26 idiomas)**: Traducción completa de la interfaz con selector de idioma en la ventana principal y READMEs sincronizados en los 26 idiomas.
 * **Panel de lanzamiento (`frmMain`)**: Tooltips, detección de apps abiertas, activación de ventana existente, menú contextual, tamaños de icono, etiquetas, bordes redondeados de Windows 11 y navegación con teclado.
 * **Editor de grupos (`frmGroup`)**: Reordenación por arrastrar y soltar con desplazamiento automático, selector de iconos desde `.exe`/`.dll`/imágenes y soporte Unicode.

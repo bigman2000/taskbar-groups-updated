@@ -1,4 +1,4 @@
-﻿using ChinhDo.Transactions;
+using ChinhDo.Transactions;
 using client.Classes;
 using client.User_controls;
 using IWshRuntimeLibrary;
@@ -63,9 +63,15 @@ namespace client.Forms
             cmdSave.Left += 70;
             cmdExit.Left += 70;
             radioDark.Checked = true;
+            AppSettings defaults = AppSettings.Current;
+            Category.allowOpenAll = pnlAllowOpenAll.Checked = defaults.DefaultAllowOpenAll;
+            Category.activateRunningWindow = chkActivateRunning.Checked = defaults.DefaultActivateRunningWindow;
+            Category.showLabels = chkShowLabels.Checked = defaults.DefaultShowLabels;
+            int defaultSize = Math.Max(0, Math.Min(2, defaults.DefaultIconSizeMode));
+            Category.IconSizeMode = defaultSize;
             ApplyLocalization();
             txtGroupName.Text = Localization.T("group_name_placeholder");
-            cmbIconSize.SelectedIndex = 1;
+            cmbIconSize.SelectedIndex = defaultSize;
         }
 
         private void ApplyLocalization()

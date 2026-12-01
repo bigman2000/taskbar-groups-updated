@@ -107,6 +107,7 @@ Le icone sono memorizzate in `/config/<Nome_Gruppo>/Icons` per un'apertura istan
 ---
 
 ## ✨ Aggiornamenti recenti
+* **Aggiornamenti, Backup completo e Impostazioni globali (`frmSettings`)**: Aggiornamento con un clic da GitHub Releases, backup e ripristino completi in `.tgbackup`/`.zip` (gruppi, icone personalizzate, lingua e impostazioni) e finestra delle impostazioni globali (tema chiaro/scuro, azione al clic sulla scheda, controllo aggiornamenti, valori predefiniti, ricostruzione cache icone e pulizia `JITComp`).
 * **Localizzazione (26 lingue)**: Traduzione completa dell'interfaccia con selettore lingua e README sincronizzati in 26 lingue.
 * **Pannello di avvio (`frmMain`)**: Tooltip, rilevamento app attive, attivazione finestra esistente, menu contestuale, dimensioni icone, etichette, angoli arrotondati Windows 11 e navigazione da tastiera.
 * **Editor gruppo (`frmGroup`)**: Riordino drag-and-drop con scorrimento automatico, selettore icone da `.exe`/`.dll`/immagini e supporto Unicode.

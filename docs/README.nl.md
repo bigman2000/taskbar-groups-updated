@@ -107,6 +107,7 @@ Pictogrammen worden lokaal opgeslagen in `/config/<Groepsnaam>/Icons` zodat het 
 ---
 
 ## ✨ Recente updates
+* **Updates, Volledige back-up & Algemene instellingen (`frmSettings`)**: Eén-klik updater voor GitHub Releases, volledige back-up en herstel via `.tgbackup`/`.zip` (alle groepen, eigen pictogrammen, taal en instellingen) en dialoog voor algemene instellingen (licht/donker thema, klikactie op kaart, updatecontrole bij opstarten, standaardwaarden, cache opnieuw bouwen en `JITComp` opschonen).
 * **Lokalisatie (26 talen)**: Volledige UI-vertaling met taalkiezer en gesynchroniseerde README's in 26 talen.
 * **Startpaneel (`frmMain`)**: Tooltips, detectie van actieve apps, actief venster activeren, contextmenu, pictogramgroottes, labels, Windows 11 afgeronde hoeken en toetsenbordnavigatie.
 * **Groepseditor (`frmGroup`)**: Slepen en neerzetten om te herordenen met auto-scroll, pictogramkiezer voor `.exe`/`.dll`/afbeeldingen en Unicode-ondersteuning.

@@ -41,10 +41,14 @@ flowchart TD
 ### Forms (`main/Forms/`)
 - **`frmClient`** — main group management window:
   - live search/filtering by group or program name and sorting (`Default`, `A -> Z`, `Z -> A`);
-  - UI language switcher `cmbLanguage` (26 languages);
-  - asynchronous GitHub release version check;
-  - importing groups from `.tgroup` / `.zip` archives;
-  - scrollable list of `ucCategoryPanel` cards.
+  - UI language switcher `cmbLanguage` (26 languages) and global settings button (`frmSettings`);
+  - asynchronous GitHub release version check with one-click in-app update button (`cmdUpdateApp`);
+  - importing groups from `.tgroup` / `.zip` archives and full backup/restore via `.tgbackup` / `.zip`;
+  - scrollable list of `ucCategoryPanel` cards with Light/Dark theme support.
+- **`frmSettings`** — modal global settings dialog:
+  - configurator theme (`Dark` / `Light`), startup update check toggle + manual check button, and group card click action (`Shortcuts` folder / `Preview` / `Edit`);
+  - defaults applied when creating new groups (`allowOpenAll`, `activateRunningWindow`, `showLabels`, `IconSizeMode`);
+  - maintenance tools (rebuild all icon caches while preserving `custom_*.png`, clear `JITComp` profiles) and full backup/restore triggers.
 - **`frmGroup`** — group creation and editing window:
   - group name (supports Unicode/Cyrillic up to 49 characters) and grid width (`Width`);
   - group icon selection (`.ico`, `.png`, `.jpg`, `.exe`, `.lnk`, drag-and-drop);
@@ -76,6 +80,9 @@ flowchart TD
 - **`handleWindowsApp`, `handleFolder`** — resolves display names and icons for UWP / Microsoft Store apps and folders.
 - **`ModernButton`** — custom owner-drawn button with rounded corners and configurable border.
 - **`Localization` (`Localization.cs`, `LocalizationData.cs`, `LocalizationData2.cs`)** — built-in 26-language UI localization compiled directly into `TaskbarGroups.exe`.
+- **`AppSettings`** — XML-serialized global application settings persisted in `config/settings.xml` (theme, card click action, update check behavior, new-group defaults).
+- **`AppUpdater`** — queries GitHub Releases API for newer `.zip` releases, downloads and extracts updates into a temp folder, and runs a detached PowerShell updater script to replace files on exit and relaunch `TaskbarGroups.exe`.
+- **`BackupManager`** — handles full `.tgbackup`/`.zip` backup & restore (preserving `config/`, regenerating `.lnk` shortcuts with `bigman2000.taskbarGroupUpdated.menu.<Group_Name>`), full icon cache rebuilding, and `JITComp` profile cleanup.
 
 ---
 
@@ -84,6 +91,7 @@ flowchart TD
 At runtime, the application maintains the following portable structure beside `TaskbarGroups.exe`:
 
 - **`config/lang.txt`** — stores the active UI language code (`en`, `ru`, `de`, `zh-CN`, etc.).
+- **`config/settings.xml`** — XML-serialized global preferences (`AppSettings`).
 - **`config/<Group_Name>/ObjectData.xml`** — XML-serialized `Category`:
   - `Category` fields: `Name`, `ColorString`, `Opacity`, `Width`, `allowOpenAll`, `activateRunningWindow`, `IconSizeMode`, `showLabels`, `ShortcutList`;
   - `ProgramShortcut` fields: `FilePath`, `isWindowsApp`, `name`, `Arguments`, `WorkingDirectory`, `CustomIconPath`.
@@ -91,7 +99,8 @@ At runtime, the application maintains the following portable structure beside `T
 - **`config/<Group_Name>/Icons/`** — local PNG icon cache for group shortcuts (including custom icons saved as `custom_<i>.png`).
 - **`Shortcuts/<Group Name>.lnk`** — generated Windows shortcuts ready to be pinned to the taskbar (launching `TaskbarGroups.exe <Group_Name>`).
 - **`JITComp/`** — JIT compilation profiles (`*.Profile`) for faster form startup.
-- **`.tgroup` / `.zip`** — group export/import archive containing the contents of `config/<Group_Name>/` (import validates `ObjectData.xml` and regenerates the `.lnk`).
+- **`.tgroup` / `.zip`** — single-group export/import archive containing the contents of `config/<Group_Name>/` (import validates `ObjectData.xml` and regenerates the `.lnk`).
+- **`.tgbackup` / `.zip`** — full backup archive containing `backup-manifest.txt` and the entire `config/` directory (groups, custom icons, `lang.txt`, and `settings.xml`).
 
 ---
 

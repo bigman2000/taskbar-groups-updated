@@ -1,4 +1,4 @@
-﻿namespace client.Forms
+namespace client.Forms
 {
     partial class frmClient
     {
@@ -20,6 +20,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmClient));
             this.pnlLeftColumn = new System.Windows.Forms.Panel();
             this.pnlVersionInfo = new System.Windows.Forms.Panel();
+            this.cmdUpdateApp = new global::client.Classes.ModernButton();
             this.lblCurrentVersion = new System.Windows.Forms.Label();
             this.currentVersion = new System.Windows.Forms.Label();
             this.githubVersion = new System.Windows.Forms.LinkLabel();
@@ -37,9 +38,12 @@
             this.pnlGroupsScroll = new System.Windows.Forms.Panel();
             this.pnlExistingGroups = new System.Windows.Forms.Panel();
             this.pnlBottomMain = new System.Windows.Forms.Panel();
+            this.cmdRestoreAll = new global::client.Classes.ModernButton();
+            this.cmdBackupAll = new global::client.Classes.ModernButton();
             this.cmdAddGroupBtn = new global::client.Classes.ModernButton();
             this.cmdImportGroup = new global::client.Classes.ModernButton();
             this.pnlHeader = new System.Windows.Forms.Panel();
+            this.cmdSettings = new global::client.Classes.ModernButton();
             this.lblSearchHint = new System.Windows.Forms.Label();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.cmdClearSearch = new global::client.Classes.ModernButton();
@@ -72,6 +76,7 @@
             // pnlVersionInfo
             // 
             this.pnlVersionInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.pnlVersionInfo.Controls.Add(this.cmdUpdateApp);
             this.pnlVersionInfo.Controls.Add(this.lblCurrentVersion);
             this.pnlVersionInfo.Controls.Add(this.currentVersion);
             this.pnlVersionInfo.Controls.Add(this.githubVersion);
@@ -79,10 +84,25 @@
             this.pnlVersionInfo.Controls.Add(this.githubLabel);
             this.pnlVersionInfo.Controls.Add(this.lblIssuesTitle);
             this.pnlVersionInfo.Controls.Add(this.lblIssuesPrompt);
-            this.pnlVersionInfo.Location = new System.Drawing.Point(8, 520);
+            this.pnlVersionInfo.Location = new System.Drawing.Point(8, 496);
             this.pnlVersionInfo.Name = "pnlVersionInfo";
-            this.pnlVersionInfo.Size = new System.Drawing.Size(288, 178);
+            this.pnlVersionInfo.Size = new System.Drawing.Size(288, 206);
             this.pnlVersionInfo.TabIndex = 18;
+            // 
+            // cmdUpdateApp
+            // 
+            this.cmdUpdateApp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(85)))), ((int)(((byte)(138)))));
+            this.cmdUpdateApp.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(120)))), ((int)(((byte)(185)))));
+            this.cmdUpdateApp.CornerRadius = 6;
+            this.cmdUpdateApp.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.cmdUpdateApp.ForeColor = System.Drawing.Color.White;
+            this.cmdUpdateApp.Location = new System.Drawing.Point(34, 162);
+            this.cmdUpdateApp.Name = "cmdUpdateApp";
+            this.cmdUpdateApp.Size = new System.Drawing.Size(220, 32);
+            this.cmdUpdateApp.TabIndex = 20;
+            this.cmdUpdateApp.Text = "Update";
+            this.cmdUpdateApp.Visible = false;
+            this.cmdUpdateApp.Click += new System.EventHandler(this.cmdUpdateApp_Click);
             // 
             // lblCurrentVersion
             // 
@@ -272,6 +292,8 @@
             // pnlBottomMain
             // 
             this.pnlBottomMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(16)))), ((int)(((byte)(16)))));
+            this.pnlBottomMain.Controls.Add(this.cmdRestoreAll);
+            this.pnlBottomMain.Controls.Add(this.cmdBackupAll);
             this.pnlBottomMain.Controls.Add(this.cmdAddGroupBtn);
             this.pnlBottomMain.Controls.Add(this.cmdImportGroup);
             this.pnlBottomMain.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -287,9 +309,9 @@
             this.cmdAddGroupBtn.CornerRadius = 7;
             this.cmdAddGroupBtn.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
             this.cmdAddGroupBtn.ForeColor = System.Drawing.Color.White;
-            this.cmdAddGroupBtn.Location = new System.Drawing.Point(168, 15);
+            this.cmdAddGroupBtn.Location = new System.Drawing.Point(20, 15);
             this.cmdAddGroupBtn.Name = "cmdAddGroupBtn";
-            this.cmdAddGroupBtn.Size = new System.Drawing.Size(210, 38);
+            this.cmdAddGroupBtn.Size = new System.Drawing.Size(185, 38);
             this.cmdAddGroupBtn.TabIndex = 1;
             this.cmdAddGroupBtn.Text = "+ Add taskbar group";
             this.cmdAddGroupBtn.Click += new System.EventHandler(this.cmdAddGroup_Click);
@@ -301,15 +323,44 @@
             this.cmdImportGroup.CornerRadius = 7;
             this.cmdImportGroup.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
             this.cmdImportGroup.ForeColor = System.Drawing.Color.White;
-            this.cmdImportGroup.Location = new System.Drawing.Point(392, 15);
+            this.cmdImportGroup.Location = new System.Drawing.Point(215, 15);
             this.cmdImportGroup.Name = "cmdImportGroup";
-            this.cmdImportGroup.Size = new System.Drawing.Size(136, 38);
+            this.cmdImportGroup.Size = new System.Drawing.Size(138, 38);
             this.cmdImportGroup.TabIndex = 2;
             this.cmdImportGroup.Text = "Import group";
             this.cmdImportGroup.Click += new System.EventHandler(this.cmdImportGroup_Click);
             // 
+            // cmdBackupAll
+            // 
+            this.cmdBackupAll.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(46)))), ((int)(((byte)(46)))));
+            this.cmdBackupAll.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(78)))), ((int)(((byte)(78)))), ((int)(((byte)(78)))));
+            this.cmdBackupAll.CornerRadius = 7;
+            this.cmdBackupAll.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
+            this.cmdBackupAll.ForeColor = System.Drawing.Color.White;
+            this.cmdBackupAll.Location = new System.Drawing.Point(363, 15);
+            this.cmdBackupAll.Name = "cmdBackupAll";
+            this.cmdBackupAll.Size = new System.Drawing.Size(138, 38);
+            this.cmdBackupAll.TabIndex = 3;
+            this.cmdBackupAll.Text = "Backup";
+            this.cmdBackupAll.Click += new System.EventHandler(this.cmdBackupAll_Click);
+            // 
+            // cmdRestoreAll
+            // 
+            this.cmdRestoreAll.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(46)))), ((int)(((byte)(46)))));
+            this.cmdRestoreAll.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(78)))), ((int)(((byte)(78)))), ((int)(((byte)(78)))));
+            this.cmdRestoreAll.CornerRadius = 7;
+            this.cmdRestoreAll.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
+            this.cmdRestoreAll.ForeColor = System.Drawing.Color.White;
+            this.cmdRestoreAll.Location = new System.Drawing.Point(511, 15);
+            this.cmdRestoreAll.Name = "cmdRestoreAll";
+            this.cmdRestoreAll.Size = new System.Drawing.Size(138, 38);
+            this.cmdRestoreAll.TabIndex = 4;
+            this.cmdRestoreAll.Text = "Restore";
+            this.cmdRestoreAll.Click += new System.EventHandler(this.cmdRestoreAll_Click);
+            // 
             // pnlHeader
             // 
+            this.pnlHeader.Controls.Add(this.cmdSettings);
             this.pnlHeader.Controls.Add(this.lblSearchHint);
             this.pnlHeader.Controls.Add(this.txtSearch);
             this.pnlHeader.Controls.Add(this.cmdClearSearch);
@@ -396,6 +447,21 @@
             this.cmbLanguage.TabIndex = 16;
             this.cmbLanguage.SelectedIndexChanged += new System.EventHandler(this.cmbLanguage_SelectedIndexChanged);
             // 
+            // cmdSettings
+            // 
+            this.cmdSettings.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cmdSettings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(45)))), ((int)(((byte)(45)))));
+            this.cmdSettings.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(78)))), ((int)(((byte)(78)))), ((int)(((byte)(78)))));
+            this.cmdSettings.CornerRadius = 6;
+            this.cmdSettings.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cmdSettings.ForeColor = System.Drawing.Color.White;
+            this.cmdSettings.Location = new System.Drawing.Point(314, 26);
+            this.cmdSettings.Name = "cmdSettings";
+            this.cmdSettings.Size = new System.Drawing.Size(120, 28);
+            this.cmdSettings.TabIndex = 17;
+            this.cmdSettings.Text = "Settings";
+            this.cmdSettings.Click += new System.EventHandler(this.cmdSettings_Click);
+            // 
             // lblAppSubtitle
             // 
             this.lblAppSubtitle.AutoSize = true;
@@ -458,6 +524,10 @@
         private System.Windows.Forms.Panel pnlBottomMain;
         private global::client.Classes.ModernButton cmdAddGroupBtn;
         private global::client.Classes.ModernButton cmdImportGroup;
+        private global::client.Classes.ModernButton cmdBackupAll;
+        private global::client.Classes.ModernButton cmdRestoreAll;
+        private global::client.Classes.ModernButton cmdSettings;
+        private global::client.Classes.ModernButton cmdUpdateApp;
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.Label lblSearchHint;
         private global::client.Classes.ModernButton cmdClearSearch;

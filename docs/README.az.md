@@ -107,6 +107,7 @@ Qrup yaratma və redaktə pəncərəsində bütün parametrləri tənzimləyə b
 ---
 
 ## ✨ Son yeniliklər
+* **Yeniləmələr, Tam Ehtiyat Nüsxə və Ümumi Ayarlar (`frmSettings`)**: GitHub Releases-dən bir kliklə yeniləmə, `.tgbackup`/`.zip` ilə tam ehtiyat nüsxə və bərpa (bütün qruplar, xüsusi ikonlar, dil və ayarlar) və ümumi ayarlar pəncərəsi (açıq/tünd mövzu, qrup kartına klik davranışı, başlanğıcda yeniləmə yoxlaması, yeni qruplar üçün standartlar, ikon keşinin yenilənməsi və `JITComp` təmizlənməsi).
 * **Lokallaşdırma (26 dil)**: Əsas pəncərədə dil seçicisi ilə tam interfeys tərcüməsi və 26 dildə sinxronlaşdırılmış README faylları.
 * **Başlatma paneli (`frmMain`)**: İpucları, işləyən tətbiqlərin aşkarlanması, açıq pəncərəni aktivləşdirmə, kontekst menyusu, ikon ölçüləri, etiketlər, Windows 11 yuvarlaq küncləri və klaviatura naviqasiyası.
 * **Qrup redaktoru (`frmGroup`)**: Avtomatik sürüşdürmə ilə sürüklə-burax sıralama, proqram yolunun redaktəsi, `.exe`/`.dll`/şəkillərdən ikon seçimi və Unicode dəstəyi.

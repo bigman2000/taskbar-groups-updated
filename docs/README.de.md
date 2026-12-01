@@ -107,6 +107,7 @@ Symbole werden lokal unter `/config/<Gruppenname>/Icons` zwischengespeichert, so
 ---
 
 ## ✨ Letzte Änderungen
+* **Updates, Vollsicherung & Globale Einstellungen (`frmSettings`)**: Ein-Klick-Updater für GitHub-Releases, vollständige Sicherung und Wiederherstellung über `.tgbackup`/`.zip` (alle Gruppen, eigene Icons, Sprache und Einstellungen) sowie ein globaler Einstellungsdialog (Helles/Dunkles Design, Karten-Klickaktion, Update-Prüfung, Standardwerte, Icon-Cache-Neuaufbau und `JITComp`-Bereinigung).
 * **Lokalisierung (26 Sprachen)**: Vollständige UI-Übersetzung mit Sprachauswahl im Hauptfenster sowie synchronisierte READMEs in allen 26 Sprachen.
 * **Startleiste (`frmMain`)**: Tooltips, Erkennung laufender Apps, Option zum Aktivieren laufender Fenster, Kontextmenü, wählbare Symbolgrößen, Beschriftungen, Windows-11-Rundungen und Tastaturnavigation.
 * **Gruppeneditor (`frmGroup`)**: Drag-and-Drop-Sortierung mit Auto-Scroll, Icon-Auswahl aus `.exe`/`.dll`/Bildern und Unicode-Unterstützung.
